@@ -1,0 +1,10 @@
+.git
+.github
+**/configs/.env
+**/bin
+**/*.test
+**/*.db
+**/.DS_Store
+docs
+observability
+localtest

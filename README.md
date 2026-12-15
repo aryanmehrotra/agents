@@ -196,6 +196,26 @@ Run a single agent directly with **Groq** instead: `cp configs/.env.example conf
 
 ---
 
+## 📦 Container images
+
+Every agent and the orchestrator is published to GHCR as `ghcr.io/aryanmehrotra/agents/<name>`
+(for example `ghcr.io/aryanmehrotra/agents/sql-agent`), for `linux/amd64` and `linux/arm64`.
+Each push publishes `sha-<commit>`; `main` also publishes `latest`, and a `v*` tag its version.
+Pin by digest in production: the digests are in each run's summary.
+
+```bash
+docker run -p 8007:8007 \
+  -e LLM_PROVIDER=openai -e LLM_MODEL=gpt-4o-mini -e OPENAI_API_KEY=… \
+  -e DB_DIALECT=sqlite -e DB_NAME=sqlagent \
+  ghcr.io/aryanmehrotra/agents/sql-agent:latest
+```
+
+The image holds no `configs/`: every setting comes from the environment. `HTTP_PORT` defaults to the
+agent's own port. Build one locally with
+`docker build --build-arg AGENT_DIR=agents/retrieval/sql-agent --build-arg PORT=8007 .`
+
+---
+
 ## 🧩 GoFr features on the wire
 
 The multi-agent setup isn't just LLM calls — it leans on GoFr's batteries so the handlers stay tiny:
